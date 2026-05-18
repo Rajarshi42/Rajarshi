@@ -48,12 +48,12 @@ const Interests = () => {
   };
 
   return (
-    <section id="interests" className="py-20 relative overflow-hidden">
+    <section id="interests" className="py-12 sm:py-16 md:py-20 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-20 left-20 w-64 h-64 bg-accent/10 rounded-full blur-3xl"></div>
       <div className="absolute bottom-20 right-20 w-80 h-80 bg-accentPurple/10 rounded-full blur-3xl"></div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           ref={ref}
           variants={containerVariants}
@@ -61,22 +61,22 @@ const Interests = () => {
           animate={isInView ? "visible" : "hidden"}
         >
           {/* Section Title */}
-          <motion.div variants={itemVariants} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <motion.div variants={itemVariants} className="text-center mb-8 sm:mb-12 md:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
               Interests & <span className="gradient-text">Languages</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-accent to-accentPurple mx-auto mb-4"></div>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-accent to-accentPurple mx-auto mb-3 sm:mb-4"></div>
+            <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto px-4">
               What I love doing in my free time
             </p>
           </motion.div>
 
-          <div className="space-y-12 max-w-6xl mx-auto">
+          <div className="space-y-8 sm:space-y-10 md:space-y-12 max-w-6xl mx-auto">
             {/* Interests - Continuous Infinite Scroll */}
             <div>
               <motion.h3
                 variants={itemVariants}
-                className="text-2xl font-bold mb-6 text-center"
+                className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center"
               >
                 <span className="gradient-text">Interests</span>
               </motion.h3>
@@ -86,7 +86,7 @@ const Interests = () => {
                 onMouseLeave={() => setIsHoveredInterests(false)}
               >
                 <motion.div
-                  className="flex gap-4"
+                  className="flex gap-3 sm:gap-4"
                   animate={{
                     x: [0, -100 * interests.length],
                   }}
@@ -103,16 +103,16 @@ const Interests = () => {
                   {tripleInterests.map((interest, index) => (
                     <div
                       key={index}
-                      className="glass rounded-xl p-4 flex items-center gap-3 glow-effect"
-                      style={{ minWidth: '180px' }}
+                      className="glass rounded-xl p-3 sm:p-4 flex items-center gap-2 sm:gap-3 glow-effect"
+                      style={{ minWidth: '150px' }}
                     >
                       <div
-                        className="text-2xl flex items-center"
+                        className="text-xl sm:text-2xl flex items-center"
                         style={{ color: interest.color }}
                       >
                         {interest.icon}
                       </div>
-                      <p className="text-sm font-medium whitespace-nowrap">{interest.name}</p>
+                      <p className="text-xs sm:text-sm font-medium whitespace-nowrap">{interest.name}</p>
                     </div>
                   ))}
                 </motion.div>
@@ -123,23 +123,23 @@ const Interests = () => {
             <div>
               <motion.h3
                 variants={itemVariants}
-                className="text-2xl font-bold mb-6 text-center"
+                className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-center"
               >
                 <span className="gradient-text">Languages</span>
               </motion.h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 max-w-3xl mx-auto">
                 {languages.map((language, index) => (
                   <motion.div
                     key={index}
                     variants={itemVariants}
-                    className="glass rounded-xl p-4 flex items-center gap-4 glow-effect"
+                    className="glass rounded-xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4 glow-effect"
                   >
-                    <div className="w-12 h-12 rounded-full glass flex items-center justify-center text-accent text-xl flex-shrink-0">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full glass flex items-center justify-center text-accent text-lg sm:text-xl flex-shrink-0">
                       <FaLanguage />
                     </div>
                     <div className="flex-1">
-                      <p className="font-semibold text-base">{language.name}</p>
-                      <p className="text-sm text-gray-400">{language.level}</p>
+                      <p className="font-semibold text-sm sm:text-base">{language.name}</p>
+                      <p className="text-xs sm:text-sm text-gray-400">{language.level}</p>
                     </div>
                     <div className="w-2 h-2 rounded-full bg-gradient-to-r from-accent to-accentPurple flex-shrink-0"></div>
                   </motion.div>

@@ -50,7 +50,7 @@ const Hero = () => {
 
             <motion.h1
               variants={itemVariants}
-              className="text-5xl md:text-7xl font-bold mb-6 leading-tight"
+              className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 leading-tight break-words"
             >
               Penti Rajarshi
             </motion.h1>
@@ -69,14 +69,14 @@ const Hero = () => {
                 ]}
                 wrapper="h2"
                 speed={50}
-                className="text-3xl md:text-5xl font-bold gradient-text"
+                className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-bold gradient-text"
                 repeat={Infinity}
               />
             </motion.div>
 
             <motion.p
               variants={itemVariants}
-              className="text-gray-400 text-lg md:text-xl mb-8 max-w-2xl"
+              className="text-gray-400 text-base sm:text-lg md:text-xl mb-8 max-w-2xl mx-auto lg:mx-0"
             >
               Building modern, scalable, and interactive web experiences with passion and precision.
             </motion.p>
@@ -87,12 +87,12 @@ const Hero = () => {
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8"
             >
               <Link to="projects" smooth={true} duration={500}>
-                <button className="magnetic-btn px-8 py-4 bg-gradient-to-r from-accent to-accentPurple rounded-full text-white font-semibold glow-effect">
+                <button className="w-full sm:w-auto magnetic-btn px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-accent to-accentPurple rounded-full text-white font-semibold glow-effect text-sm sm:text-base">
                   View Projects
                 </button>
               </Link>
               <a href="/rajarshiResume.pdf" target="_blank" rel="noopener noreferrer">
-                <button className="magnetic-btn px-8 py-4 glass rounded-full text-white font-semibold hover:bg-white/10 transition-all">
+                <button className="w-full sm:w-auto magnetic-btn px-6 sm:px-8 py-3 sm:py-4 glass rounded-full text-white font-semibold hover:bg-white/10 transition-all text-sm sm:text-base">
                   View Resume
                 </button>
               </a>
@@ -101,13 +101,13 @@ const Hero = () => {
             {/* Social Icons */}
             <motion.div
               variants={itemVariants}
-              className="flex gap-6 justify-center lg:justify-start"
+              className="flex gap-4 sm:gap-6 justify-center lg:justify-start"
             >
               <a
                 href="https://github.com/pentirajarshi"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-3xl text-gray-400 hover:text-accent transition-colors glow-effect p-3 rounded-full glass"
+                className="text-2xl sm:text-3xl text-gray-400 hover:text-accent transition-colors glow-effect p-2 sm:p-3 rounded-full glass"
               >
                 <FaGithub />
               </a>
@@ -115,13 +115,13 @@ const Hero = () => {
                 href="https://linkedin.com/in/pentirajarshi"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-3xl text-gray-400 hover:text-accent transition-colors glow-effect p-3 rounded-full glass"
+                className="text-2xl sm:text-3xl text-gray-400 hover:text-accent transition-colors glow-effect p-2 sm:p-3 rounded-full glass"
               >
                 <FaLinkedin />
               </a>
               <a
                 href="mailto:pentirajarshi@example.com"
-                className="text-3xl text-gray-400 hover:text-accent transition-colors glow-effect p-3 rounded-full glass"
+                className="text-2xl sm:text-3xl text-gray-400 hover:text-accent transition-colors glow-effect p-2 sm:p-3 rounded-full glass"
               >
                 <FaEnvelope />
               </a>
@@ -131,7 +131,7 @@ const Hero = () => {
           {/* Right Content - Profile Image */}
           <motion.div
             variants={itemVariants}
-            className="flex-1 relative"
+            className="flex-1 relative mt-8 lg:mt-0"
           >
             <motion.div
               animate={{
@@ -145,7 +145,7 @@ const Hero = () => {
               className="relative w-full max-w-md mx-auto"
             >
               {/* Profile Image with Glow Effect */}
-              <div className="relative w-80 h-80 mx-auto rounded-full overflow-hidden glass glow-effect border-4 border-accent/30">
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto rounded-full overflow-hidden glass glow-effect border-4 border-accent/30">
                 <img
                   src="/svg.svg"
                   alt="Penti Rajarshi"
@@ -155,32 +155,32 @@ const Hero = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-accent/20 to-transparent"></div>
               </div>
 
-              {/* Floating Tech Icons */}
+              {/* Floating Tech Icons - Hidden on small mobile */}
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="absolute top-10 -left-10 glass p-4 rounded-lg glow-effect"
+                className="hidden sm:block absolute top-10 -left-10 glass p-4 rounded-lg glow-effect"
               >
                 <span className="text-2xl">⚛️</span>
               </motion.div>
               <motion.div
                 animate={{ y: [0, -15, 0] }}
                 transition={{ duration: 4, repeat: Infinity }}
-                className="absolute top-20 -right-10 glass p-4 rounded-lg glow-effect"
+                className="hidden sm:block absolute top-20 -right-10 glass p-4 rounded-lg glow-effect"
               >
                 <span className="text-2xl">😁</span>
               </motion.div>
               <motion.div
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 3.5, repeat: Infinity }}
-                className="absolute bottom-20 -left-5 glass p-4 rounded-lg glow-effect"
+                className="hidden sm:block absolute bottom-20 -left-5 glass p-4 rounded-lg glow-effect"
               >
                 <span className="text-2xl">😎</span>
               </motion.div>
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4.5, repeat: Infinity }}
-                className="absolute bottom-10 -right-10 glass p-4 rounded-lg glow-effect"
+                className="hidden sm:block absolute bottom-10 -right-10 glass p-4 rounded-lg glow-effect"
               >
                 <span className="text-2xl">☮️</span>
               </motion.div>

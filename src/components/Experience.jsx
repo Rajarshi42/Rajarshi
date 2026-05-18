@@ -57,8 +57,8 @@ const Experience = () => {
   };
 
   return (
-    <section id="experience" className="py-20 relative overflow-hidden">
-      <div className="container mx-auto px-6">
+    <section id="experience" className="py-12 sm:py-16 md:py-20 relative overflow-hidden">
+      <div className="container mx-auto px-4 sm:px-6">
         <motion.div
           ref={ref}
           variants={containerVariants}
@@ -66,12 +66,12 @@ const Experience = () => {
           animate={isInView ? "visible" : "hidden"}
         >
           {/* Section Title */}
-          <motion.div variants={itemVariants} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <motion.div variants={itemVariants} className="text-center mb-12 sm:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4">
               Work <span className="gradient-text">Experience</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-accent to-accentPurple mx-auto mb-4"></div>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+            <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-accent to-accentPurple mx-auto mb-3 sm:mb-4"></div>
+            <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto px-4">
               My professional journey and key achievements
             </p>
           </motion.div>
@@ -94,7 +94,7 @@ const Experience = () => {
                       index % 2 === 0 
                         ? 'left-8 md:left-1/2 md:-translate-x-1/2' 
                         : 'left-8 md:left-1/2 md:-translate-x-1/2'
-                    } w-16 h-16 rounded-full glass flex items-center justify-center text-2xl z-10 glow-effect`}
+                    } w-12 h-12 sm:w-16 sm:h-16 rounded-full glass flex items-center justify-center text-xl sm:text-2xl z-10 glow-effect`}
                     style={{ color: exp.color }}
                   >
                     {exp.icon}
@@ -112,33 +112,33 @@ const Experience = () => {
                   {/* Content Card */}
                   <motion.div
                     whileHover={{ scale: 1.02 }}
-                    className={`ml-28 md:ml-0 glass rounded-xl p-6 glow-effect w-full ${
+                    className={`ml-20 sm:ml-28 md:ml-0 glass rounded-xl p-4 sm:p-6 glow-effect w-full ${
                       index % 2 === 0 
                         ? 'md:w-[calc(50%-5rem)] md:mr-auto' 
                         : 'md:w-[calc(50%-5rem)] md:ml-auto'
                     }`}
                   >
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-2xl font-bold gradient-text">{exp.title}</h3>
-                      <FaBriefcase className="text-accent text-xl" />
+                    <div className="flex items-start sm:items-center justify-between mb-3 sm:mb-4 gap-2">
+                      <h3 className="text-base sm:text-xl md:text-2xl font-bold gradient-text leading-tight">{exp.title}</h3>
+                      <FaBriefcase className="text-accent text-sm sm:text-base md:text-xl flex-shrink-0 mt-1 sm:mt-0" />
                     </div>
                     
-                    <div className="mb-4">
-                      <p className="text-xl font-semibold text-white">{exp.company}</p>
-                      <p className="text-sm text-gray-400">{exp.period}</p>
+                    <div className="mb-3 sm:mb-4">
+                      <p className="text-sm sm:text-base md:text-xl font-semibold text-white">{exp.company}</p>
+                      <p className="text-xs sm:text-sm text-gray-400">{exp.period}</p>
                     </div>
 
-                    <ul className="space-y-2">
+                    <ul className="space-y-1.5 sm:space-y-2">
                       {exp.responsibilities.map((resp, idx) => (
                         <motion.li
                           key={idx}
                           initial={{ opacity: 0, x: -20 }}
                           animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
                           transition={{ delay: index * 0.3 + idx * 0.1 }}
-                          className="flex items-start text-gray-400"
+                          className="flex items-start text-xs sm:text-sm md:text-base text-gray-400"
                         >
-                          <span className="text-accent mr-2 mt-1">▹</span>
-                          <span>{resp}</span>
+                          <span className="text-accent mr-2 mt-0.5 sm:mt-1 flex-shrink-0 text-xs sm:text-base">▹</span>
+                          <span className="leading-relaxed">{resp}</span>
                         </motion.li>
                       ))}
                     </ul>

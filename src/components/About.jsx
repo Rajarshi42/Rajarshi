@@ -8,7 +8,7 @@ const About = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const stats = [
-    { label: 'Experience', value: '2+', suffix: 'Years' },
+    { label: 'Experience', value: '1+', suffix: 'Years' },
     { label: 'Projects', value: '15+', suffix: 'Completed' },
     { label: 'Technologies', value: '10+', suffix: 'Mastered' },
     { label: 'Learning', value: '∞', suffix: 'Journey' },
@@ -90,15 +90,15 @@ const About = () => {
               </div>
 
               {/* Stats */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 mt-8">
                 {stats.map((stat, index) => (
                   <motion.div
                     key={index}
                     variants={itemVariants}
                     whileHover={{ scale: 1.05 }}
-                    className="glass rounded-xl p-4 text-center glow-effect"
+                    className="glass rounded-xl p-3 sm:p-4 text-center glow-effect"
                   >
-                    <div className="text-2xl font-bold gradient-text mb-1">
+                    <div className="text-xl sm:text-2xl font-bold gradient-text mb-1">
                       {stat.value}
                     </div>
                     <div className="text-xs text-gray-400">{stat.suffix}</div>
